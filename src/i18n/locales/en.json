@@ -30,28 +30,31 @@
     "soilTypes": "Soil Types",
     "landCover": "Land Cover",
     "geology": "Parent Material",
-    "slopeAula": "Slope (calculated in class)",
-    "crossAnalysis": "Cross-Variable Analysis"
+    "slope": "Slope",
+    "crossAnalysis": "Cross-Variable Analysis",
+    "movementType": "Movement Type"
   },
   "charts": {
     "frequency": "Frequency (no. of occurrences)",
     "area": "Area (m²)",
-    "areaPct": "% of Total Area",
+    "areaPct": "% of Occurrences",
     "occurrences": "Occurrences",
     "percentage": "Percentage",
+    "unit": "Geological Unit",
     "soloByUnidade": "Soil by Geological Unit",
     "legendaByDecliv": "Cover by Slope Class",
     "soil": "Soil (EMBRAPA)",
     "origin": "Parent Material",
-    "slopeAula": "Slope (Class)",
+    "slope": "Slope",
     "drainage": "Drainage",
     "texture": "Texture",
     "depth": "Soil Depth",
-    "legend": "Cover Legend",
+    "legend": "Land Use and Cover",
     "ibgeN1": "IBGE Level 1",
     "ibgeN2": "IBGE Level 2",
     "count": "Count",
-    "areaPctShort": "Area %"
+    "areaPctShort": "Area %",
+    "movementType": "Movement Type"
   },
   "table": {
     "search": "Filter combinations...",
@@ -60,10 +63,10 @@
     "unit": "Unit/Facies",
     "soil": "Soil",
     "origin": "Parent Mat.",
-    "slopeAula": "Slope (Class)",
+    "slope": "Slope",
     "drainage": "Drainage",
     "texture": "Texture",
-    "cover": "Cover",
+    "cover": "Land Use and Cover",
     "count": "Occurrences",
     "pct": "% Total",
     "area": "Area (m²)"
@@ -72,5 +75,8 @@
     "occurrences": "Occurrences",
     "percentage": "Percentage",
     "area": "Area"
+  },
+  "notes": {
+    "movementType": "Automatic classification based on scar shape, not yet validated in the field."
   }
 }

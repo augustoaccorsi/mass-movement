@@ -11,7 +11,6 @@ export default defineConfig({
           'vendor-react': ['react', 'react-dom'],
           'vendor-recharts': ['recharts'],
           'vendor-i18n': ['i18next', 'react-i18next'],
-          'vendor-csv': ['papaparse'],
         },
       },
     },

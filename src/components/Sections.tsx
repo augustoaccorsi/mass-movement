@@ -92,17 +92,35 @@ export function GeologySection({ data }: Props) {
   );
 }
 
-export function DeclivAulaSection({ data }: Props) {
+export function MovementTypeSection({ data }: Props) {
   const { t } = useTranslation();
   return (
     <div className="my-6 sm:my-8">
-      <SectionTitle>{t('sections.slopeAula')}</SectionTitle>
+      <SectionTitle>{t('sections.movementType')}</SectionTitle>
+      <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2 mb-4">{t('notes.movementType')}</p>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-        <ChartCard title={`${t('charts.slopeAula')} — ${t('charts.frequency')}`}>
-          <HorizontalBarChart data={data.byDeclivAula} dataKey="count" label={t('charts.occurrences')} colorOffset={6} />
+        <ChartCard title={`${t('charts.movementType')} — ${t('charts.frequency')}`}>
+          <HorizontalBarChart data={data.byTipoMovimento} dataKey="count" label={t('charts.occurrences')} colorOffset={4} />
         </ChartCard>
-        <ChartCard title={`${t('charts.slopeAula')} — ${t('charts.areaPct')}`}>
-          <DonutChart data={data.byDeclivAula} />
+        <ChartCard title={`${t('charts.movementType')} — ${t('charts.areaPct')}`}>
+          <DonutChart data={data.byTipoMovimento} />
+        </ChartCard>
+      </div>
+    </div>
+  );
+}
+
+export function SlopeSection({ data }: Props) {
+  const { t } = useTranslation();
+  return (
+    <div className="my-6 sm:my-8">
+      <SectionTitle>{t('sections.slope')}</SectionTitle>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+        <ChartCard title={`${t('charts.slope')} — ${t('charts.frequency')}`}>
+          <HorizontalBarChart data={data.byDeclividade} dataKey="count" label={t('charts.occurrences')} colorOffset={6} />
+        </ChartCard>
+        <ChartCard title={`${t('charts.slope')} — ${t('charts.areaPct')}`}>
+          <DonutChart data={data.byDeclividade} />
         </ChartCard>
       </div>
     </div>

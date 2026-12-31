@@ -19,20 +19,20 @@ Dashboard interativo para análise exploratória dos dados de movimentos de mass
 | Estilização | Tailwind CSS v4 |
 | Gráficos | Recharts |
 | Internacionalização | i18next / react-i18next |
-| Parse de CSV | PapaParse |
+| Leitura da planilha (build) | read-excel-file |
 
 ---
 
 ## Funcionalidades
 
-- **Combinações mais frequentes** — tabela ranqueada com as 15 principais combinações de variáveis (unidade geológica, solo, material de origem, declive, drenagem, textura, cobertura)
-- **Unidade / Fácie Geológica** — frequência e distribuição de área por fácie
-- **Tipos de Solo (EMBRAPA)** — frequência e % de área
-- **Cobertura do Solo** — legenda de uso do solo e classes IBGE
-- **Terreno** — declive e drenagem
-- **Geologia** — material de origem e textura
-- **Drenagem e Profundidade** — profundidade do solo e classificação IBGE nível 2
-- **Cards de métricas** — total de ocorrências, área total (ha), combinações únicas, solo dominante, cobertura dominante
+- **Combinações** — tabela ranqueada com as combinações de unidade geológica, solo, material de origem, declividade e uso/cobertura
+- **Unidade / Fácie Geológica** — frequência e distribuição por fácie
+- **Tipos de Solo (EMBRAPA)** — frequência e % de ocorrências
+- **Uso e Cobertura** — frequência e % de ocorrências
+- **Material de Origem** e **Declividade**
+- **Tipo de Movimento** — deslizamento planar, rotacional e fluxo de detritos
+- **Análise cruzada** — solo por unidade e cobertura por declividade
+- **Cards de métricas** — total de ocorrências, área total (ha), combinações, solo dominante, cobertura dominante
 - **Tema claro/escuro** — segue o sistema por padrão; preferência salva no `localStorage`
 - **Idioma** — PT-BR padrão; EN disponível; preferência salva no `localStorage`
 
@@ -43,9 +43,11 @@ Dashboard interativo para análise exploratória dos dados de movimentos de mass
 ```
 mass-movement/
 ├── data/
-│   └── data.csv                  Dados originais
+│   └── Movimentos_de_massa_636_combinacoes_site.xlsx   Única fonte de dados do site
+├── scripts/
+│   └── build-data.mjs            Converte a planilha em public/data/data.json
 ├── public/
-│   └── data/data.csv             Servido estaticamente pelo Vite
+│   └── data/data.json            Gerado pelo script (não versionado)
 ├── src/
 │   ├── components/
 │   │   ├── Charts.tsx            BarChart horizontal + DonutChart (Recharts)
@@ -63,8 +65,7 @@ mass-movement/
 │   ├── types/
 │   │   └── data.ts               Interfaces TypeScript
 │   ├── utils/
-│   │   ├── dataLoader.ts         Parse do CSV e agregações
-│   │   └── normalize.ts          Correção de caracteres quebrados (ISO-8859-1)
+│   │   ├── dataLoader.ts         Leitura do JSON e agregações
 │   ├── App.tsx                   Orquestração principal
 │   ├── index.css                 Tailwind + estilos globais mínimos
 │   └── main.tsx                  Entry point React
@@ -113,23 +114,18 @@ npm run preview
 
 ## Dados
 
-O arquivo `data/data.csv` contém registros geoespaciais de movimentos de massa com as seguintes variáveis:
+Todos os dados do site vêm de `data/Movimentos_de_massa_636_combinacoes_site.xlsx`. O script `scripts/build-data.mjs` lê a planilha e gera `public/data/data.json`; ele roda automaticamente antes de `npm run dev` e `npm run build` (ou manualmente com `npm run data`). Para atualizar o site, substitua a planilha mantendo o mesmo nome e as mesmas abas e colunas. O script falha se as abas agregadas não baterem com a aba `Pontos`.
 
-| Coluna | Descrição |
+| Aba | Conteúdo |
 |---|---|
-| `area (m2)` | Área do polígono em metros quadrados |
-| `UNIDADE` | Fácie/unidade geológica (ex.: Facies Gramado) |
-| `SOLO_EMBRA` | Classificação do solo (EMBRAPA) |
-| `MAT_ORIGEM` | Material de origem (xisto, basalto…) |
-| `DECLIVE` | Classe de declividade (%) |
-| `DRENAGEM` | Tipo de drenagem (bem, moderada…) |
-| `TEXTURA` | Textura do solo (média, argila…) |
-| `PROFUND_SO` | Profundidade do solo (cm) |
-| `LEGENDA` | Uso e cobertura do solo |
-| `IBGE_N1` | Classificação IBGE nível 1 |
-| `IBGE_N2` | Classificação IBGE nível 2 |
+| `Pontos` | Uma linha por cicatriz (636): coordenadas, variáveis, tipo de movimento, área (m²), perímetro, alongamento e circularidade. É a tabela principal do site. |
+| `Combinacoes` | 31 combinações de unidade, solo, material de origem, declividade e uso/cobertura, com ocorrências, % e área (ha). Alimenta a tabela de combinações. |
+| `Combinacoes_com_tipo` | As mesmas combinações separadas por tipo de movimento (61). |
+| `Filtros` | Opções de cada variável e a ordem de exibição (usada na ordenação da declividade). |
 
-> Os caracteres corrompidos no CSV original (codificação ISO-8859-1) são normalizados automaticamente em `src/utils/normalize.ts`.
+Variáveis de `Pontos`: `unidade_facies`, `solo_embrapa`, `material_origem`, `declividade` (`< 20%`, `20 - 30%`, `> 30%`), `uso_cobertura` e `tipo_movimento`.
+
+> `tipo_movimento` é uma classificação automática pela forma da cicatriz, ainda sem validação em campo. Veja a aba `Leia_me` da planilha para as demais pendências.
 
 ---
 

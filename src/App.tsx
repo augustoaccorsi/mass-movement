@@ -17,7 +17,8 @@ import {
   SoilSection,
   LandCoverSection,
   GeologySection,
-  DeclivAulaSection,
+  SlopeSection,
+  MovementTypeSection,
   CrossSection,
 } from './components/Sections';
 
@@ -125,7 +126,8 @@ export function App() {
         <SoilSection data={data} />
         <LandCoverSection data={data} />
         <GeologySection data={data} />
-        <DeclivAulaSection data={data} />
+        <SlopeSection data={data} />
+        <MovementTypeSection data={data} />
         <CrossSection data={data} />
       </div>
     </>

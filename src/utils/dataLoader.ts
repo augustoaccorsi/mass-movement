@@ -1,14 +1,11 @@
-import Papa from 'papaparse';
-import { normalizeText, declivAulaLabel } from './normalize';
 import type {
   RawRow,
   ProcessedData,
   FreqItem,
   CombinationItem,
   CrossItem,
+  DataFile,
 } from '../types/data';
-
-type ParsedRecord = Record<string, string>;
 
 function freqMap(rows: RawRow[], key: keyof RawRow): FreqItem[] {
   const counts: Record<string, { count: number; area: number }> = {};
@@ -30,32 +27,6 @@ function freqMap(rows: RawRow[], key: keyof RawRow): FreqItem[] {
       areaPct: (area / totalArea) * 100,
     }))
     .sort((a, b) => b.count - a.count);
-}
-
-function topCombinations(rows: RawRow[], top = 15): CombinationItem[] {
-  const map: Record<string, CombinationItem> = {};
-  for (const r of rows) {
-    const key = [r.unidade, r.soloEmbra, r.matOrigem, String(r.declivAula), r.legenda].join('||');
-    if (!map[key]) {
-      map[key] = {
-        unidade: r.unidade,
-        solo: r.soloEmbra,
-        matOrigem: r.matOrigem,
-        declivAula: r.declivAula,
-        legenda: r.legenda,
-        count: 0,
-        pct: 0,
-        area: 0,
-      };
-    }
-    map[key].count++;
-    map[key].area += r.area;
-  }
-  const total = rows.length;
-  return Object.values(map)
-    .map(c => ({ ...c, pct: (c.count / total) * 100 }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, top);
 }
 
 /** Build a cross-analysis: rows = groupBy values, columns = splitBy values, values = count */
@@ -104,45 +75,58 @@ function crossAnalysis(
 }
 
 export async function loadData(): Promise<ProcessedData> {
-  const resp = await fetch('/data/data.csv');
+  const resp = await fetch('/data/data.json');
   if (!resp.ok) throw new Error(`Failed to load data: ${resp.status}`);
-  const text = await resp.text();
+  const file: DataFile = await resp.json();
 
-  const result = Papa.parse<ParsedRecord>(text, {
-    delimiter: ';',
-    header: true,
-    skipEmptyLines: true,
-    transformHeader: h => h.trim(),
-  });
+  const rows: RawRow[] = file.pontos.map(p => ({
+    id: p.id,
+    latitude: p.latitude,
+    longitude: p.longitude,
+    area: p.area_m2,
+    unidade: p.unidade_facies,
+    soloEmbra: p.solo_embrapa,
+    matOrigem: p.material_origem,
+    declividade: p.declividade,
+    legenda: p.uso_cobertura,
+    tipoMovimento: p.tipo_movimento,
+  }));
 
-  const rows: RawRow[] = result.data.map((r: ParsedRecord) => ({
-    area: parseFloat(String(r['area']).replace(',', '.')),
-    unidade: normalizeText(r['UNIDADE'] ?? ''),
-    soloEmbra: normalizeText(r['SOLO_EMBRA'] ?? ''),
-    matOrigem: normalizeText(r['MAT_ORIGEM'] ?? ''),
-    legenda: normalizeText(r['LEGENDA'] ?? ''),
-    declivAula: declivAulaLabel(r['Declividade (calculada em aula)'] ? parseInt(r['Declividade (calculada em aula)'], 10) : null),
-  })).filter(r => !isNaN(r.area) && r.area > 0);
+  // Ordem das classes de declividade definida na aba Filtros (da mais plana para a mais íngreme)
+  const declivOrder = file.filtros
+    .filter(f => f.variavel === 'declividade')
+    .sort((a, b) => a.ordem - b.ordem)
+    .map(f => f.opcao);
 
-  const allCombos = new Set(
-    rows.map(r => [r.unidade, r.soloEmbra, r.matOrigem, r.declivAula, r.legenda].join('||'))
-  ).size;
+  const total = rows.length;
+  const combinations: CombinationItem[] = file.combinacoes
+    .map(c => ({
+      unidade: c.unidade_facies,
+      solo: c.solo_embrapa,
+      matOrigem: c.material_origem,
+      declividade: c.declividade,
+      legenda: c.uso_cobertura,
+      count: c.ocorrencias,
+      pct: c.pct_total * 100,
+      areaHa: c.area_ha,
+    }))
+    .sort((a, b) => b.count - a.count);
 
   return {
     rows,
-    totalRows: rows.length,
+    totalRows: total,
     totalArea: rows.reduce((s, r) => s + r.area, 0),
-    totalUniqueCombinations: allCombos,
+    totalUniqueCombinations: combinations.length,
     byUnidade: freqMap(rows, 'unidade'),
     bySolo: freqMap(rows, 'soloEmbra'),
     byMatOrigem: freqMap(rows, 'matOrigem'),
     byLegenda: freqMap(rows, 'legenda'),
-    byDeclivAula: freqMap(rows, 'declivAula').sort((a, b) => {
-      const order = ['< 6%', '6 - 12%', '12 - 20%', '20 - 30%', '> 30%'];
-      return order.indexOf(a.name) - order.indexOf(b.name);
-    }),
-    topCombinations: topCombinations(rows),
+    byDeclividade: freqMap(rows, 'declividade').sort(
+      (a, b) => declivOrder.indexOf(a.name) - declivOrder.indexOf(b.name)
+    ),
+    byTipoMovimento: freqMap(rows, 'tipoMovimento'),
+    topCombinations: combinations,
     crossSoloByUnidade: crossAnalysis(rows, 'unidade', 'soloEmbra', 5, 4),
-    crossLegendaByDecliv: crossAnalysis(rows, 'declivAula', 'legenda', 5, 5),
+    crossLegendaByDecliv: crossAnalysis(rows, 'declividade', 'legenda', 5, 5),
   };
 }

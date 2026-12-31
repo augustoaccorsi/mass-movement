@@ -26,7 +26,7 @@ export function TopCombinationCard({ top, totalRows }: Props) {
         </div>
 
         <div className="flex flex-wrap gap-2 mb-4">
-          {[top.unidade, top.solo, top.matOrigem, top.declivAula, top.legenda].map((v, i) => (
+          {[top.unidade, top.solo, top.matOrigem, top.declividade, top.legenda].map((v, i) => (
             <span key={i} className="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-semibold">
               {v}
             </span>

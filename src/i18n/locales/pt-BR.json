@@ -30,28 +30,31 @@
     "soilTypes": "Tipos de Solo",
     "landCover": "Cobertura do Solo",
     "geology": "Material de Origem",
-    "slopeAula": "Declividade (calculada em aula)",
-    "crossAnalysis": "Análise Cruzada de Variáveis"
+    "slope": "Declividade",
+    "crossAnalysis": "Análise Cruzada de Variáveis",
+    "movementType": "Tipo de Movimento"
   },
   "charts": {
     "frequency": "Frequência (nº de ocorrências)",
     "area": "Área (m²)",
-    "areaPct": "% da Área Total",
+    "areaPct": "% de Ocorrências",
     "occurrences": "Ocorrências",
     "percentage": "Percentual",
+    "unit": "Unidade/Fácie",
     "soloByUnidade": "Solo por Unidade/Fácie",
     "legendaByDecliv": "Cobertura por Declividade",
     "soil": "Solo (EMBRAPA)",
     "origin": "Material de Origem",
-    "slopeAula": "Declividade (Aula)",
+    "slope": "Declividade",
     "drainage": "Drenagem",
     "texture": "Textura",
     "depth": "Profundidade do Solo",
-    "legend": "Legenda de Cobertura",
+    "legend": "Uso e Cobertura",
     "ibgeN1": "IBGE Nível 1",
     "ibgeN2": "IBGE Nível 2",
     "count": "Contagem",
-    "areaPctShort": "Área %"
+    "areaPctShort": "Área %",
+    "movementType": "Tipo de Movimento"
   },
   "table": {
     "search": "Filtrar combinações...",
@@ -60,10 +63,10 @@
     "unit": "Unidade/Fácie",
     "soil": "Solo",
     "origin": "Mat. Origem",
-    "slopeAula": "Declividade (Aula)",
+    "slope": "Declividade",
     "drainage": "Drenagem",
     "texture": "Textura",
-    "cover": "Cobertura",
+    "cover": "Uso e Cobertura",
     "count": "Ocorrências",
     "pct": "% Total",
     "area": "Área (m²)"
@@ -72,5 +75,8 @@
     "occurrences": "Ocorrências",
     "percentage": "Percentual",
     "area": "Área"
+  },
+  "notes": {
+    "movementType": "Classificação automática pela forma da cicatriz, ainda sem validação em campo."
   }
 }

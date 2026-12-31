@@ -2,3 +2,4 @@ node_modules/
 dist/
 .claude/
 *.local
+public/data/data.json

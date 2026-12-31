@@ -32,15 +32,12 @@ interface Props { data: ProcessedData; }
 export function StatsCards({ data }: Props) {
   const { t } = useTranslation();
   const hectares = (data.totalArea / 10000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
-  const uniqueCombos = new Set(
-    data.rows.map(r => [r.unidade, r.soloEmbra, r.matOrigem, r.legenda].join('|'))
-  ).size;
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 my-6">
       <Card label={t('stats.totalOccurrences')} value={fmt(data.totalRows)} sub="registros geoespaciais" />
       <Card label={t('stats.totalArea')} value={hectares} sub={t('stats.hectares')} />
-      <Card label={t('stats.uniqueCombinations')} value={String(uniqueCombos)} sub={t('stats.ofVariables')} />
+      <Card label={t('stats.uniqueCombinations')} value={String(data.totalUniqueCombinations)} sub={t('stats.ofVariables')} />
       <Card
         label={t('stats.dominantSoil')}
         value={data.bySolo[0]?.name ?? '—'}
