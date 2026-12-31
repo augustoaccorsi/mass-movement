@@ -5,6 +5,7 @@ import type {
   CombinationItem,
   CrossItem,
   DataFile,
+  BaseData,
 } from '../types/data';
 
 function freqMap(rows: RawRow[], key: keyof RawRow): FreqItem[] {
@@ -74,7 +75,7 @@ function crossAnalysis(
   });
 }
 
-export async function loadData(): Promise<ProcessedData> {
+export async function loadBaseData(): Promise<BaseData> {
   const resp = await fetch('/data/data.json');
   if (!resp.ok) throw new Error(`Failed to load data: ${resp.status}`);
   const file: DataFile = await resp.json();
@@ -92,24 +93,43 @@ export async function loadData(): Promise<ProcessedData> {
     tipoMovimento: p.tipo_movimento,
   }));
 
-  // Ordem das classes de declividade definida na aba Filtros (da mais plana para a mais íngreme)
-  const declivOrder = file.filtros
-    .filter(f => f.variavel === 'declividade')
-    .sort((a, b) => a.ordem - b.ordem)
-    .map(f => f.opcao);
+  const filterOptions = (variavel: string) =>
+    file.filtros
+      .filter(f => f.variavel === variavel)
+      .sort((a, b) => a.ordem - b.ordem);
 
+  type CombinationRow = Omit<DataFile['combinacoes'][number], 'id_combinacao'> & { tipo_movimento?: string };
+  const toCombination = (c: CombinationRow): CombinationItem => ({
+    unidade: c.unidade_facies,
+    solo: c.solo_embrapa,
+    matOrigem: c.material_origem,
+    declividade: c.declividade,
+    legenda: c.uso_cobertura,
+    tipoMovimento: c.tipo_movimento,
+    count: c.ocorrencias,
+    pct: 0,
+    areaHa: c.area_ha,
+  });
+
+  return {
+    rows,
+    combinations: file.combinacoes.map(toCombination),
+    combinationsByType: file.combinacoesComTipo.map(toCombination),
+    // Ordem das classes de declividade definida na aba Filtros (da mais plana para a mais íngreme)
+    declivOrder: filterOptions('declividade').map(f => f.opcao),
+    tipos: filterOptions('tipo_movimento').map(f => ({ name: f.opcao, count: f.ocorrencias })),
+  };
+}
+
+/** Calcula todas as estatísticas do painel, opcionalmente só para um tipo de movimento. */
+export function processData(base: BaseData, tipo: string | null): ProcessedData {
+  const rows = tipo ? base.rows.filter(r => r.tipoMovimento === tipo) : base.rows;
   const total = rows.length;
-  const combinations: CombinationItem[] = file.combinacoes
-    .map(c => ({
-      unidade: c.unidade_facies,
-      solo: c.solo_embrapa,
-      matOrigem: c.material_origem,
-      declividade: c.declividade,
-      legenda: c.uso_cobertura,
-      count: c.ocorrencias,
-      pct: c.pct_total * 100,
-      areaHa: c.area_ha,
-    }))
+
+  const combinations = (
+    tipo ? base.combinationsByType.filter(c => c.tipoMovimento === tipo) : base.combinations
+  )
+    .map(c => ({ ...c, pct: (c.count / total) * 100 }))
     .sort((a, b) => b.count - a.count);
 
   return {
@@ -122,11 +142,13 @@ export async function loadData(): Promise<ProcessedData> {
     byMatOrigem: freqMap(rows, 'matOrigem'),
     byLegenda: freqMap(rows, 'legenda'),
     byDeclividade: freqMap(rows, 'declividade').sort(
-      (a, b) => declivOrder.indexOf(a.name) - declivOrder.indexOf(b.name)
+      (a, b) => base.declivOrder.indexOf(a.name) - base.declivOrder.indexOf(b.name)
     ),
-    byTipoMovimento: freqMap(rows, 'tipoMovimento'),
+    // Sempre sobre todos os pontos: é o panorama da própria variável do filtro
+    byTipoMovimento: freqMap(base.rows, 'tipoMovimento'),
     topCombinations: combinations,
     crossSoloByUnidade: crossAnalysis(rows, 'unidade', 'soloEmbra', 5, 4),
-    crossLegendaByDecliv: crossAnalysis(rows, 'declividade', 'legenda', 5, 5),
+    // Todas as classes de uso e cobertura (6), para não omitir as raras, como Silvicultura
+    crossLegendaByDecliv: crossAnalysis(rows, 'declividade', 'legenda', 5, 10),
   };
 }

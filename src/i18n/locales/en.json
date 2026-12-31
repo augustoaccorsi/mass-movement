@@ -20,7 +20,9 @@
     "uniqueCombinations": "Unique Combinations",
     "ofVariables": "of variables",
     "dominantSoil": "Dominant Soil",
-    "dominantCover": "Dominant Cover"
+    "dominantCover": "Dominant Cover",
+    "geoRecords": "mapped scars",
+    "ofOccurrences": "{{pct}} of occurrences"
   },
   "sections": {
     "overview": "Overview",
@@ -69,7 +71,10 @@
     "cover": "Land Use and Cover",
     "count": "Occurrences",
     "pct": "% Total",
-    "area": "Area (m²)"
+    "area": "Area (m²)",
+    "swipe": "← swipe →",
+    "footerAll": "{{n}} combinations — ",
+    "footerSearch": "{{n}} result(s) — "
   },
   "tooltip": {
     "occurrences": "Occurrences",
@@ -78,5 +83,26 @@
   },
   "notes": {
     "movementType": "Automatic classification based on scar shape, not yet validated in the field."
+  },
+  "filter": {
+    "label": "Movement type",
+    "all": "All",
+    "hint": "The filter applies to the whole dashboard and the map."
+  },
+  "map": {
+    "title": "Scar map",
+    "subtitle": "Each point is the centroid of a scar, colored by movement type. Click a point to see its attributes.",
+    "count": "{{n}} scars on the map",
+    "street": "Map",
+    "satellite": "Satellite",
+    "polygons": "Scar polygons",
+    "cicatriz": "Scar",
+    "loading": "Loading map..."
+  },
+  "footer": {
+    "source": "Data source: scars mapped by Possantti et al. (2024). Variables and classification: Daiana Rodrigues.",
+    "institution": "Feevale University · Graduate Program in Environmental Quality (Master's)",
+    "advisors": "Advisor: Prof. Dr. Daniela Müller de Quevedo · Co-advisor: Prof. Dr. Roberta Plangg Riegel",
+    "funding": "Funding: FAPERGS — Call 06/2024, Research and Development Program for Climate Disasters (Track A), grant 24/2551-0002123-0."
   }
 }

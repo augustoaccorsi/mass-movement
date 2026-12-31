@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { CombinationItem } from '../types/data';
+import { useFormat, useValueLabel } from '../utils/format';
 
 interface Props {
   top: CombinationItem;
@@ -8,6 +9,8 @@ interface Props {
 
 export function TopCombinationCard({ top, totalRows }: Props) {
   const { t } = useTranslation();
+  const { num, pct } = useFormat();
+  const tv = useValueLabel();
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-blue-600 to-blue-800 dark:from-blue-700 dark:to-blue-900 rounded-xl p-5 shadow-md text-white mb-6">
@@ -26,7 +29,10 @@ export function TopCombinationCard({ top, totalRows }: Props) {
         </div>
 
         <div className="flex flex-wrap gap-2 mb-4">
-          {[top.unidade, top.solo, top.matOrigem, top.declividade, top.legenda].map((v, i) => (
+          {[top.unidade, top.solo, top.matOrigem, top.declividade, top.legenda, top.tipoMovimento]
+            .filter((v): v is string => !!v)
+            .map(tv)
+            .map((v, i) => (
             <span key={i} className="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-semibold">
               {v}
             </span>
@@ -36,16 +42,16 @@ export function TopCombinationCard({ top, totalRows }: Props) {
         <div className="flex items-end gap-6">
           <div>
             <div className="text-4xl font-extrabold leading-none">
-              {top.pct.toFixed(1)}%
+              {pct(top.pct)}
             </div>
             <div className="text-blue-200 text-xs mt-1">{t('highlight.ofTotal')}</div>
           </div>
           <div>
             <div className="text-2xl font-bold leading-none">
-              {top.count.toLocaleString('pt-BR')}
+              {num(top.count)}
             </div>
             <div className="text-blue-200 text-xs mt-1">
-              {t('highlight.of')} {totalRows.toLocaleString('pt-BR')} {t('highlight.occurrences')}
+              {t('highlight.of')} {num(totalRows)} {t('highlight.occurrences')}
             </div>
           </div>
         </div>

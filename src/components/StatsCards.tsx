@@ -1,9 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { ProcessedData } from '../types/data';
-
-function fmt(n: number) {
-  return n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
-}
+import { useFormat, useValueLabel } from '../utils/format';
 
 interface CardProps { label: string; value: string; sub: string; long?: boolean; }
 
@@ -31,23 +28,25 @@ interface Props { data: ProcessedData; }
 
 export function StatsCards({ data }: Props) {
   const { t } = useTranslation();
-  const hectares = (data.totalArea / 10000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  const { num, pct } = useFormat();
+  const tv = useValueLabel();
+  const hectares = num(data.totalArea / 10000, 1);
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 my-6">
-      <Card label={t('stats.totalOccurrences')} value={fmt(data.totalRows)} sub="registros geoespaciais" />
+      <Card label={t('stats.totalOccurrences')} value={num(data.totalRows)} sub={t('stats.geoRecords')} />
       <Card label={t('stats.totalArea')} value={hectares} sub={t('stats.hectares')} />
       <Card label={t('stats.uniqueCombinations')} value={String(data.totalUniqueCombinations)} sub={t('stats.ofVariables')} />
       <Card
         label={t('stats.dominantSoil')}
-        value={data.bySolo[0]?.name ?? '—'}
-        sub={`${data.bySolo[0]?.pct.toFixed(1)}% das ocorrências`}
+        value={data.bySolo[0] ? tv(data.bySolo[0].name) : '—'}
+        sub={t('stats.ofOccurrences', { pct: pct(data.bySolo[0]?.pct ?? 0) })}
         long
       />
       <Card
         label={t('stats.dominantCover')}
-        value={data.byLegenda[0]?.name ?? '—'}
-        sub={`${data.byLegenda[0]?.pct.toFixed(1)}% das ocorrências`}
+        value={data.byLegenda[0] ? tv(data.byLegenda[0].name) : '—'}
+        sub={t('stats.ofOccurrences', { pct: pct(data.byLegenda[0]?.pct ?? 0) })}
         long
       />
     </div>

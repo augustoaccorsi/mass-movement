@@ -44,10 +44,22 @@ export interface CombinationItem {
   matOrigem: string;
   declividade: string;
   legenda: string;
+  /** Preenchido apenas nas combinações da aba Combinacoes_com_tipo */
+  tipoMovimento?: string;
   count: number;
-  /** Percentual (0–100) do total de ocorrências */
+  /** Percentual (0–100) das ocorrências do conjunto exibido (todas ou só o tipo filtrado) */
   pct: number;
   areaHa: number;
+}
+
+/** Dados lidos da planilha, antes de aplicar o filtro de tipo de movimento */
+export interface BaseData {
+  rows: RawRow[];
+  combinations: CombinationItem[];
+  combinationsByType: CombinationItem[];
+  declivOrder: string[];
+  /** Tipos de movimento na ordem da aba Filtros, com contagem total */
+  tipos: { name: string; count: number }[];
 }
 
 export interface CrossItem {
@@ -83,6 +95,18 @@ export interface DataFile {
     uso_cobertura: string;
     ocorrencias: number;
     /** Fração (0–1) */
+    pct_total: number;
+    area_ha: number;
+  }[];
+  combinacoesComTipo: {
+    id_combinacao_tipo: string;
+    unidade_facies: string;
+    solo_embrapa: string;
+    material_origem: string;
+    declividade: string;
+    uso_cobertura: string;
+    tipo_movimento: string;
+    ocorrencias: number;
     pct_total: number;
     area_ha: number;
   }[];

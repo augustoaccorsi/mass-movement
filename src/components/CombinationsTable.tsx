@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CombinationItem } from '../types/data';
+import { useFormat, useValueLabel } from '../utils/format';
 
 function truncate(s: string, n = 30) {
   return s.length > n ? s.slice(0, n - 1) + '…' : s;
@@ -9,28 +10,25 @@ function truncate(s: string, n = 30) {
 interface Props {
   combinations: CombinationItem[];
   totalRows: number;
-  totalUnique: number;
 }
 
-export function CombinationsTable({ combinations, totalRows, totalUnique }: Props) {
+export function CombinationsTable({ combinations, totalRows }: Props) {
   const { t } = useTranslation();
+  const { num, pct } = useFormat();
+  const tv = useValueLabel();
   const [search, setSearch] = useState('');
 
   const filtered = useMemo(() => {
     if (!search.trim()) return combinations;
     const q = search.toLowerCase();
     return combinations.filter(c =>
-      c.unidade.toLowerCase().includes(q) ||
-      c.solo.toLowerCase().includes(q) ||
-      c.matOrigem.toLowerCase().includes(q) ||
-      c.declividade.toLowerCase().includes(q) ||
-      c.legenda.toLowerCase().includes(q)
+      [c.unidade, c.solo, c.matOrigem, c.declividade, c.legenda].some(v => tv(v).toLowerCase().includes(q))
     );
-  }, [combinations, search]);
+  }, [combinations, search, tv]);
 
   const max = combinations[0]?.count ?? 1;
   const shownCount = filtered.reduce((s, c) => s + c.count, 0);
-  const shownPct = ((shownCount / totalRows) * 100).toFixed(1);
+  const shownPct = pct((shownCount / totalRows) * 100);
 
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm">
@@ -48,7 +46,7 @@ export function CombinationsTable({ combinations, totalRows, totalUnique }: Prop
           />
         </div>
         <p className="text-[0.65rem] text-slate-400 dark:text-slate-500 sm:hidden ml-auto">
-          ← deslize →
+          {t('table.swipe')}
         </p>
       </div>
 
@@ -82,20 +80,20 @@ export function CombinationsTable({ combinations, totalRows, totalUnique }: Prop
                 </td>
                 <td className="px-3 py-2">
                   <span className="inline-block px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-semibold text-[0.68rem]">
-                    {c.unidade}
+                    {tv(c.unidade)}
                   </span>
                 </td>
-                <td className="px-3 py-2 text-slate-700 dark:text-slate-300" title={c.solo}>{truncate(c.solo, 32)}</td>
-                <td className="px-3 py-2 text-slate-700 dark:text-slate-300">{c.matOrigem}</td>
+                <td className="px-3 py-2 text-slate-700 dark:text-slate-300" title={tv(c.solo)}>{truncate(tv(c.solo), 32)}</td>
+                <td className="px-3 py-2 text-slate-700 dark:text-slate-300">{tv(c.matOrigem)}</td>
                 <td className="px-3 py-2 text-slate-700 dark:text-slate-300 whitespace-nowrap">{c.declividade}</td>
-                <td className="px-3 py-2 text-slate-700 dark:text-slate-300" title={c.legenda}>{truncate(c.legenda, 28)}</td>
+                <td className="px-3 py-2 text-slate-700 dark:text-slate-300" title={tv(c.legenda)}>{truncate(tv(c.legenda), 28)}</td>
                 <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-200">
-                  {c.count.toLocaleString('pt-BR')}
+                  {num(c.count)}
                 </td>
                 <td className="px-3 py-2">
                   <div className="flex items-center gap-2">
                     <div className="h-2 rounded-full bg-blue-500 dark:bg-blue-400 min-w-1" style={{ width: `${(c.count / max) * 72}px` }} />
-                    <span className="text-slate-600 dark:text-slate-400">{c.pct.toFixed(1)}%</span>
+                    <span className="text-slate-600 dark:text-slate-400">{pct(c.pct)}</span>
                   </div>
                 </td>
               </tr>
@@ -104,15 +102,13 @@ export function CombinationsTable({ combinations, totalRows, totalUnique }: Prop
           <tfoot>
             <tr className="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
               <td colSpan={6} className="px-3 py-2.5 text-[0.68rem] text-slate-500 dark:text-slate-400">
-                {search ? `${filtered.length} resultado(s) — ` : combinations.length === totalUnique
-                  ? `${totalUnique} combinações — `
-                  : `Top ${combinations.length} de ${totalUnique} combinações — `}
+                {search ? t('table.footerSearch', { n: filtered.length }) : t('table.footerAll', { n: combinations.length })}
               </td>
               <td className="px-3 py-2.5 font-bold text-slate-700 dark:text-slate-300">
-                {shownCount.toLocaleString('pt-BR')}
+                {num(shownCount)}
               </td>
               <td className="px-3 py-2.5 font-bold text-slate-700 dark:text-slate-300">
-                {shownPct}%
+                {shownPct}
               </td>
             </tr>
           </tfoot>

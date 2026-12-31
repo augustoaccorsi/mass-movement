@@ -20,13 +20,15 @@
     "uniqueCombinations": "Combinações Únicas",
     "ofVariables": "de variáveis",
     "dominantSoil": "Solo Dominante",
-    "dominantCover": "Cobertura Dominante"
+    "dominantCover": "Cobertura Dominante",
+    "geoRecords": "cicatrizes mapeadas",
+    "ofOccurrences": "{{pct}} das ocorrências"
   },
   "sections": {
     "overview": "Visão Geral",
     "combinations": "Combinações Mais Frequentes",
     "combinationsSubtitle": "Quais combinações de variáveis são mais frequentes nos movimentos de massa?",
-    "unidade": "Unidade / Fácie Geológica",
+    "unidade": "Unidade / Fácies Geológica",
     "soilTypes": "Tipos de Solo",
     "landCover": "Cobertura do Solo",
     "geology": "Material de Origem",
@@ -40,8 +42,8 @@
     "areaPct": "% de Ocorrências",
     "occurrences": "Ocorrências",
     "percentage": "Percentual",
-    "unit": "Unidade/Fácie",
-    "soloByUnidade": "Solo por Unidade/Fácie",
+    "unit": "Unidade/Fácies",
+    "soloByUnidade": "Solo por Unidade/Fácies",
     "legendaByDecliv": "Cobertura por Declividade",
     "soil": "Solo (EMBRAPA)",
     "origin": "Material de Origem",
@@ -60,7 +62,7 @@
     "search": "Filtrar combinações...",
     "noResults": "Nenhum resultado encontrado.",
     "rank": "#",
-    "unit": "Unidade/Fácie",
+    "unit": "Unidade/Fácies",
     "soil": "Solo",
     "origin": "Mat. Origem",
     "slope": "Declividade",
@@ -69,7 +71,10 @@
     "cover": "Uso e Cobertura",
     "count": "Ocorrências",
     "pct": "% Total",
-    "area": "Área (m²)"
+    "area": "Área (m²)",
+    "swipe": "← deslize →",
+    "footerAll": "{{n}} combinações — ",
+    "footerSearch": "{{n}} resultado(s) — "
   },
   "tooltip": {
     "occurrences": "Ocorrências",
@@ -78,5 +83,26 @@
   },
   "notes": {
     "movementType": "Classificação automática pela forma da cicatriz, ainda sem validação em campo."
+  },
+  "filter": {
+    "label": "Tipo de movimento",
+    "all": "Todos",
+    "hint": "O filtro vale para todo o painel e para o mapa."
+  },
+  "map": {
+    "title": "Mapa das cicatrizes",
+    "subtitle": "Cada ponto é o centroide de uma cicatriz, colorido pelo tipo de movimento. Clique em um ponto para ver seus atributos.",
+    "count": "{{n}} cicatrizes no mapa",
+    "street": "Mapa",
+    "satellite": "Satélite",
+    "polygons": "Polígonos das cicatrizes",
+    "cicatriz": "Cicatriz",
+    "loading": "Carregando mapa..."
+  },
+  "footer": {
+    "source": "Fonte dos dados: cicatrizes mapeadas por Possantti et al. (2024). Variáveis e classificação: Daiana Rodrigues.",
+    "institution": "Universidade Feevale · Programa de Pós-Graduação em Qualidade Ambiental (Mestrado)",
+    "advisors": "Orientadora: Profa. Dra. Daniela Müller de Quevedo · Coorientadora: Profa. Dra. Roberta Plangg Riegel",
+    "funding": "Apoio: FAPERGS — Edital 06/2024, Programa de Pesquisa e Desenvolvimento voltado a Desastres Climáticos (Faixa A), outorga 24/2551-0002123-0."
   }
 }

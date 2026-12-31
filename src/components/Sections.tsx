@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { ProcessedData } from '../types/data';
 import { HorizontalBarChart, DonutChart, StackedBarChart } from './Charts';
+import { movementColor } from '../utils/movement';
 
 interface Props { data: ProcessedData; }
 
@@ -100,10 +101,10 @@ export function MovementTypeSection({ data }: Props) {
       <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2 mb-4">{t('notes.movementType')}</p>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
         <ChartCard title={`${t('charts.movementType')} — ${t('charts.frequency')}`}>
-          <HorizontalBarChart data={data.byTipoMovimento} dataKey="count" label={t('charts.occurrences')} colorOffset={4} />
+          <HorizontalBarChart data={data.byTipoMovimento} dataKey="count" label={t('charts.occurrences')} colorOf={movementColor} />
         </ChartCard>
         <ChartCard title={`${t('charts.movementType')} — ${t('charts.areaPct')}`}>
-          <DonutChart data={data.byTipoMovimento} />
+          <DonutChart data={data.byTipoMovimento} colorOf={movementColor} />
         </ChartCard>
       </div>
     </div>

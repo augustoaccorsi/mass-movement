@@ -18,6 +18,7 @@ Dashboard interativo para análise exploratória dos dados de movimentos de mass
 | Build | Vite 5 |
 | Estilização | Tailwind CSS v4 |
 | Gráficos | Recharts |
+| Mapa | Leaflet + react-leaflet (OpenStreetMap / Esri) |
 | Internacionalização | i18next / react-i18next |
 | Leitura da planilha (build) | read-excel-file |
 
@@ -25,6 +26,8 @@ Dashboard interativo para análise exploratória dos dados de movimentos de mass
 
 ## Funcionalidades
 
+- **Filtro por tipo de movimento** — vale para estatísticas, gráficos, tabela e mapa; usa a aba `Combinacoes_com_tipo` para as combinações
+- **Mapa das cicatrizes** — pontos (centroides) coloridos por tipo de movimento, com popup de atributos e camadas de mapa/satélite
 - **Combinações** — tabela ranqueada com as combinações de unidade geológica, solo, material de origem, declividade e uso/cobertura
 - **Unidade / Fácie Geológica** — frequência e distribuição por fácie
 - **Tipos de Solo (EMBRAPA)** — frequência e % de ocorrências
@@ -32,6 +35,7 @@ Dashboard interativo para análise exploratória dos dados de movimentos de mass
 - **Material de Origem** e **Declividade**
 - **Tipo de Movimento** — deslizamento planar, rotacional e fluxo de detritos
 - **Análise cruzada** — solo por unidade e cobertura por declividade
+- **Créditos** — rodapé com fonte dos dados, Feevale, PPG em Qualidade Ambiental, orientadoras e FAPERGS
 - **Cards de métricas** — total de ocorrências, área total (ha), combinações, solo dominante, cobertura dominante
 - **Tema claro/escuro** — segue o sistema por padrão; preferência salva no `localStorage`
 - **Idioma** — PT-BR padrão; EN disponível; preferência salva no `localStorage`
